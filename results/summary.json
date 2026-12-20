@@ -1,0 +1,33 @@
+{
+  "data": {
+    "prices": "illustrative (not market data)",
+    "pv": "clear-sky model",
+    "day_of_year": 196
+  },
+  "baseline": {
+    "energy_kwh": 23700,
+    "grid_kwh": 13603,
+    "cost_eur": 1426.3,
+    "pv_share_of_load": 0.426,
+    "energy_in_solar_hours": 0.425
+  },
+  "optimised": {
+    "energy_kwh": 23700,
+    "grid_kwh": 12245,
+    "cost_eur": 1129.6,
+    "pv_share_of_load": 0.483,
+    "energy_in_solar_hours": 0.508
+  },
+  "flexibility": {
+    "technical_band_mean_kw": 866,
+    "economic_band_5pct_mean_kw": 712
+  },
+  "uncertainty": {
+    "n_scenarios": 20,
+    "expected_cost_mean_value_plan_eur": 1310.9,
+    "expected_cost_stochastic_plan_eur": 1305.1,
+    "value_of_stochastic_solution_eur": 5.8,
+    "expected_deviation_mean_value_plan_kwh": 1165,
+    "expected_deviation_stochastic_plan_kwh": 1479
+  }
+}
