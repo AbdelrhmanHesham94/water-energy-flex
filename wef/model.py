@@ -35,7 +35,10 @@ def _import_block(lp, power, pv):
     for t in range(T):
         terms = {k: v for k, v in power[t].items()}
         terms[g[t]] = -1.0
-        lp.add_le(terms, pv[t])
+        lp.add_le(terms, pv[t])            # g >= P - PV
+        cap = {k: -v for k, v in power[t].items()}
+        cap[g[t]] = 1.0
+        lp.add_le(cap, 0.0)                # g <= P (no export, no dumping at negative prices)
     return g
 
 def deterministic(cfg, price, pv, demand, cost_cap=None, objective=None):
@@ -62,6 +65,7 @@ def deterministic(cfg, price, pv, demand, cost_cap=None, objective=None):
 
 def baseline_rule(cfg, price, pv, demand):
     """Operator-style rule: RO runs flat at the mean demand rate, the pump follows demand."""
+    pv = np.asarray(pv)
     ro = cfg["RO"]
     q_ro = np.full(T, max(demand.mean(), ro["q_min_frac"] * ro["q_max"]))
     q_p = demand.copy()
@@ -96,7 +100,7 @@ def stochastic_day_ahead(cfg, price, pv_s, dem_s, prob, fixed_pda=None):
     """Equation (2): min sum_t c_t P^DA_t + sum_s pi_s sum_t lambda_t |P_{s,t} - P^DA_t|.
     P^DA is the first-stage grid schedule; water operation is the second-stage recourse."""
     # imbalance penalty above the energy price, so committing in advance is worth it
-    lam = cfg["STOCH"]["dev_penalty_mult"] * price + 10.0
+    lam = cfg["STOCH"]["dev_penalty_mult"] * np.abs(price) + 10.0
     lp = LP()
     pda = lp.var(T, 0.0)
     if fixed_pda is not None:

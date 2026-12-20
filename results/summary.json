@@ -1,33 +1,57 @@
 {
-  "data": {
-    "prices": "illustrative (not market data)",
-    "pv": "clear-sky model",
-    "day_of_year": 196
+  "prices": "Spanish day-ahead prices from es_day_ahead_2025-07-14_20.csv",
+  "pv": "clear-sky model, 2 MWp, local clock (UTC+2)",
+  "days": 7,
+  "totals": {
+    "baseline_cost_eur": 9510,
+    "optimised_cost_eur": 7878,
+    "cost_reduction_pct": 17.2,
+    "baseline_grid_mwh": 95.8,
+    "optimised_grid_mwh": 92.9,
+    "baseline_pv_share": 0.423,
+    "optimised_pv_share": 0.483,
+    "baseline_solar_hours_share": 0.424,
+    "optimised_solar_hours_share": 0.516,
+    "mean_technical_band_kw": 866,
+    "mean_economic_band_kw": 712,
+    "value_of_stochastic_solution_eur": 66.8,
+    "vss_pct_of_expected_cost": 0.73
   },
-  "baseline": {
-    "energy_kwh": 23700,
-    "grid_kwh": 13603,
-    "cost_eur": 1426.3,
-    "pv_share_of_load": 0.426,
-    "energy_in_solar_hours": 0.425
-  },
-  "optimised": {
-    "energy_kwh": 23700,
-    "grid_kwh": 12245,
-    "cost_eur": 1129.6,
-    "pv_share_of_load": 0.483,
-    "energy_in_solar_hours": 0.508
-  },
-  "flexibility": {
-    "technical_band_mean_kw": 866,
-    "economic_band_5pct_mean_kw": 712
-  },
-  "uncertainty": {
-    "n_scenarios": 20,
-    "expected_cost_mean_value_plan_eur": 1310.9,
-    "expected_cost_stochastic_plan_eur": 1305.1,
-    "value_of_stochastic_solution_eur": 5.8,
-    "expected_deviation_mean_value_plan_kwh": 1165,
-    "expected_deviation_stochastic_plan_kwh": 1479
+  "per_day": {
+    "2025-07-14": {
+      "mean_price": 84.2,
+      "baseline_cost": 1528.1,
+      "optimised_cost": 1291.6
+    },
+    "2025-07-15": {
+      "mean_price": 83.1,
+      "baseline_cost": 1505.5,
+      "optimised_cost": 1252.9
+    },
+    "2025-07-16": {
+      "mean_price": 102.0,
+      "baseline_cost": 1659.3,
+      "optimised_cost": 1368.2
+    },
+    "2025-07-17": {
+      "mean_price": 102.8,
+      "baseline_cost": 1600.6,
+      "optimised_cost": 1384.2
+    },
+    "2025-07-18": {
+      "mean_price": 95.1,
+      "baseline_cost": 1471.0,
+      "optimised_cost": 1264.5
+    },
+    "2025-07-19": {
+      "mean_price": 50.2,
+      "baseline_cost": 1118.2,
+      "optimised_cost": 877.8
+    },
+    "2025-07-20": {
+      "mean_price": 27.2,
+      "baseline_cost": 627.6,
+      "optimised_cost": 439.0
+    }
   }
 }
